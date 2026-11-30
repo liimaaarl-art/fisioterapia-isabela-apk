@@ -25,7 +25,7 @@
 
   function draftDB(){
     if(!draftDBPromise)draftDBPromise=new Promise((resolve,reject)=>{
-      const r=indexedDB.open('isabela_audio_drafts_v34',1);
+      const r=indexedDB.open('isabela_neon_audio_drafts_v1',1);
       r.onupgradeneeded=()=>r.result.createObjectStore('drafts',{keyPath:'key'});
       r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);
     }).catch(e=>{draftDBPromise=null;throw e;});

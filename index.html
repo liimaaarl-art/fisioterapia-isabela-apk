@@ -892,7 +892,7 @@ html.im-site-theme .sidebar .ai-nav-badge{background:#f1dfbf!important;color:#77
     </div>
     <div class="auth-msg" id="authMsg"></div>
     <button class="btn primary" id="loginBtn" onclick="loginSupabase()">Entrar</button>
-    <div class="auth-helper">Os dados são sincronizados com o Supabase e protegidos pelas regras de acesso do projeto. A sessão fica salva neste navegador até você sair.</div>
+    <div class="auth-helper">Os dados são sincronizados com a nuvem e protegidos por acesso à sua conta. A sessão fica salva neste navegador até você sair.</div>
   </div>
 </div>
 
@@ -971,7 +971,7 @@ const SUPABASE_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSI
 const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
 let currentUser=null,cloudReady=false,syncing=false,lastCloudSync='';
 
-const DB_NAME='isabela_martins_prontuario', DB_VERSION=3;
+const DB_NAME='isabela_neon_prontuario_v1', DB_VERSION=3;
 const STORES=['patients','observacoes','evolucoes','relatorios','agenda','assessments','templates','recurrences','finance','categories','professionals','settings'];
 let db=null, storageMode='supabase';
 let patients=[],appointments=[],assessments=[],templates=[],recurrences=[],finance=[],categories=[],professionals=[];
@@ -1638,6 +1638,7 @@ render=function(){imOriginal.render();if(currentPage==='assessments'&&evaluation
 imSetupVisual();
 
 </script>
+<script src="neon_sync.js"></script>
 <script src="isabela_v24_functional.js"></script>
 <script src="isabela_v26_premium.js"></script>
 <script src="isabela_v27_agenda.js"></script>
